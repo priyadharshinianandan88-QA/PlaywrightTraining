@@ -12,6 +12,8 @@ await page.getByPlaceholder("Type to filter").last().click();
 await page.waitForTimeout(1000);
 
 //locate the dropdown elements and store them in an array
+//xpath option for the same elements - (//div[@class='comboTreeDropDownContainer'])[3]//span[@class='comboTreeItemTitle']
+
 page.locator("div.comboTreeDropDownContainer").last().locator("span.comboTreeItemTitle").first().waitFor({state:'visible'});
 let allOptions:Locator[]=await page.locator("div.comboTreeDropDownContainer").last().locator("span.comboTreeItemTitle").all();
 console.log("Total options are: "+allOptions.length);

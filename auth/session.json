@@ -2,7 +2,7 @@
   "cookies": [
     {
       "name": "OCSESSID",
-      "value": "eaac647bc21d9141722b077f23",
+      "value": "2a1791da3c54521751d1530ca0",
       "domain": "tutorialsninja.com",
       "path": "/",
       "expires": -1,
@@ -15,7 +15,7 @@
       "value": "en-gb",
       "domain": ".tutorialsninja.com",
       "path": "/",
-      "expires": 1799490594.424427,
+      "expires": 1799644465.399937,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -25,7 +25,7 @@
       "value": "USD",
       "domain": ".tutorialsninja.com",
       "path": "/",
-      "expires": 1799490594.424482,
+      "expires": 1799644465.399973,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
