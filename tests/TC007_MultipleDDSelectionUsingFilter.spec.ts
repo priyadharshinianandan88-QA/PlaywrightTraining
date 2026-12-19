@@ -67,3 +67,48 @@ test.skip('Test for Footer list with Array.filter()',async({page})=>{
     await page.waitForTimeout(2000);
 
 })
+
+
+
+test.only("Text for multiple selection Javascript based dropdown with filter",async({page})=>{
+
+
+await page.goto("https://www.jqueryscript.net/demo/Drop-Down-Combo-Tree/");
+
+await page.getByPlaceholder("Select").first().click();
+
+let allOptions=page.locator("div.comboTreeDropDownContainer").first().locator("span.comboTreeItemTitle");
+console.log("Total Options are: "+await allOptions.count());//15
+
+
+//hastText matches single specified option
+//await allOptions.filter({hasText:"choice 2 2"}).click();
+
+//hasNotText:Find option excluding specific text
+let option4=allOptions.filter({hasNotText:'choice 2'});
+console.log("HasNotText: "+await option4.count());//11
+
+//has & hasNot will work only with decendent not 
+//has:Locator
+//parent tag: li
+let parentTag=page.locator("(//div[@class='comboTreeDropDownContainer'])[1]//li");
+let allChilds=parentTag.filter({has:page.locator("span.comboTreeItemTitle")});
+console.log("With Has total childs: "+await allChilds.count());//15
+
+
+//Find parent element whithout specified child 
+// parentTag=page.locator("//li")//look for entire dom
+// let totalParent=parentTag.filter({hasNot:page.locator("span.comboTreeItemTitle")});
+// console.log("hasNot : total parent which is not accociated with this child: "+await totalParent.count());//2
+
+/*hasNot does not mean exclude all elements matching the inner locator from the outer locator.
+ It means exclude outer candidates that contain a matching inner element.*/
+
+let allParent=parentTag.filter({hasNot:page.locator("//ul/li")});
+console.log(await allParent.count());
+console.log(allParent);
+
+await page.waitForTimeout(2000);
+
+
+})
