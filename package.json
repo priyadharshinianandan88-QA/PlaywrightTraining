@@ -16,6 +16,7 @@
   "dependencies": {
     "papaparse": "^5.7.2",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "xlsx": "^0.18.5"
   }
 }
