@@ -17,3 +17,11 @@ export function readingJsonDDTFile (filename:string):any
    return dataDDT;
 
 }
+
+//function to read sites from file and pass to TC to launch them in separate tabs
+export function readingSitesJSON (filename:string):any
+{
+
+let sitesData= JSON.parse(fs.readFileSync("src/testData/"+filename+".json","utf-8"));
+return sitesData;
+}
